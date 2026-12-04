@@ -5,20 +5,21 @@
 # (QuantEcon/project-monorepo#27). From the cutover, the releases it deploys
 # come from QuantEcon/lectures' publish.yml, made with the quantecon-lectures
 # App's token. Dispatched with an earlier tag, a native release's such as
-# publish-2026dec05 included, it puts that release's site back: the rollback.
+# publish-2026dec04 included, it puts that release's site back: the rollback.
 # A release whose site has no _notebooks/ (every native release before
-# publish-2026dec05) puts the site back and then fails at the notebooks job,
+# publish-2026dec04) puts the site back and then fails at the notebooks job,
 # with the companion repository left as it was.
-# The one change from the template is its prerequisite 6: the three lines
-# below are uncommented, naming QuantEcon/lecture-dp.notebooks, which
-# QUANTECON_SERVICES_PAT must be able to push to. Every site's notebooks are
-# mirrored to a companion repository (the owner, 2026-11-28, on
-# QuantEcon/actions#356: "Mirror, every site"), dp's included, though its
-# pages carry no launch button today.
+# Two changes from the template: `permissions: {}` at the top, and its
+# prerequisite 6: the three lines below are uncommented, naming
+# QuantEcon/lecture-dp.notebooks, which QUANTECON_SERVICES_PAT must be able
+# to push to. Every site's notebooks are mirrored to a companion repository
+# (the owner, 2026-11-28, on QuantEcon/actions#356: "Mirror, every site"),
+# dp's included, though its pages carry no launch button today.
 # It runs nothing until it is dispatched, or until a release is published
 # for a tag on a commit that holds this file: a release event runs the copy
 # at the tagged commit (prerequisite 5), and no native release's commit has
-# one. Prerequisite 4 is done at the cutover, by disabling publish.yml here.
+# one. Prerequisite 4: the native publish.yml was disabled at the cutover,
+# then removed.
 # ---------------------------------------------------------------------------
 # Deploy Release Workflow (GitHub Pages)
 #
